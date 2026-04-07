@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutería Gil | Frescura y calidad en Zaragoza</title>
+    
+    <!-- Tailwind CSS (CDN para un solo archivo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'gil-green': '#2ecc71',
+                        'gil-green-dark': '#27ae60',
+                        'gil-orange': '#e67e22',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados y de transición de vistas */
+        html { scroll-behavior: smooth; }
+        .view-section { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .view-section.active { display: block; opacity: 1; animation: fadeIn 0.4s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Banner de Cookies */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(31, 41, 55, 0.95);
+            color: white;
+            padding: 1rem;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        #cookie-banner.show { transform: translateY(0); }
+        @media (min-width: 768px) {
+            #cookie-banner { flex-direction: row; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-apple-whole text-gil-green text-3xl mr-3"></i>
+                    <span class="font-bold text-2xl text-gray-900">Frutería <span class="text-gil-green">Gil</span></span>
+                </div>
+                
+                <!-- Enlaces Escritorio -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="navigateTo('home')" class="text-gray-600 hover:text-gil-green font-medium transition">Inicio</a>
+                    <a href="#" onclick="navigateTo('home', 'servicios')" class="text-gray-600 hover:text-gil-green font-medium transition">Servicios</a>
+                    <a href="#" onclick="navigateTo('home', 'contacto')" class="text-gray-600 hover:text-gil-green font-medium transition">Contacto</a>
+                    <a href="tel:976567787" class="bg-gil-green hover:bg-gil-green-dark text-white px-5 py-2 rounded-full font-medium transition shadow-sm flex items-center">
+                        <i class="fa-solid fa-phone mr-2"></i> 976 56 77 87
+                    </a>
+                </div>
+
+                <!-- Menú Móvil Botón -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gil-green hover:bg-gray-50 rounded-md">Inicio</a>
+                <a href="#" onclick="navigateTo('home', 'servicios'); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gil-green hover:bg-gray-50 rounded-md">Servicios</a>
+                <a href="#" onclick="navigateTo('home', 'contacto'); toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gil-green hover:bg-gray-50 rounded-md">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+        
+        <!-- ================= VISTA PRINCIPAL ================= -->
+        <div id="view-home" class="view-section active">
+            
+            <!-- Hero Section -->
+            <section class="hero-bg text-white py-32 px-4 relative">
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <div class="inline-flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-white/30">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="ml-2 font-medium">4,7 (60 reseñas en Google)</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">Frescura y Sabor Directos del Campo</h1>
+                    <p class="text-xl md:text-2xl mb-10 text-gray-200">En Frutería Gil seleccionamos las mejores frutas y verduras de temporada para tu mesa en Zaragoza.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigateTo('home', 'contacto')" class="bg-gil-green hover:bg-gil-green-dark text-white font-bold py-3 px-8 rounded-full transition shadow-lg text-lg">
+                            Encuéntranos
+                        </button>
+                        <a href="tel:976567787" class="bg-white hover:bg-gray-100 text-gil-green font-bold py-3 px-8 rounded-full transition shadow-lg text-lg flex items-center justify-center">
+                            <i class="fa-solid fa-phone mr-2"></i> Llámanos
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Servicios Section -->
+            <section id="servicios" class="py-20 px-4 bg-white">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestros Servicios</h2>
+                        <div class="h-1 w-20 bg-gil-green mx-auto rounded"></div>
+                        <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-lg">Nos adaptamos a ti. Ofrecemos diferentes formas para que disfrutes de nuestros productos con la mayor comodidad.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <!-- Servicio 1 -->
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center border border-gray-100 shadow-sm hover:shadow-md transition">
+                            <div class="w-20 h-20 bg-gil-green/10 text-gil-green rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-check text-gil-green mr-2"></i> Compra en tienda</h3>
+                            <p class="text-gray-600">Ven a visitarnos y elige tú mismo las piezas que más te gusten. Te asesoraremos con el trato cercano de siempre.</p>
+                        </div>
+                        
+                        <!-- Servicio 2 -->
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center border border-gray-100 shadow-sm hover:shadow-md transition">
+                            <div class="w-20 h-20 bg-gil-orange/10 text-gil-orange rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-check text-gil-green mr-2"></i> Recogida en tienda</h3>
+                            <p class="text-gray-600">Haz tu pedido por teléfono y te lo preparamos para que pases a recogerlo sin hacer colas ni esperas.</p>
+                        </div>
+
+                        <!-- Servicio 3 -->
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center border border-gray-100 shadow-sm hover:shadow-md transition">
+                            <div class="w-20 h-20 bg-blue-500/10 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-check text-gil-green mr-2"></i> A domicilio</h3>
+                            <p class="text-gray-600">¿No puedes venir? No te preocupes. Llevamos la mejor calidad directamente a la puerta de tu casa.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacto y Horario -->
+            <section id="contacto" class="py-20 px-4 bg-gray-50 border-t border-gray-200">
+                <div class="max-w-7xl mx-auto">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                        
+                        <!-- Info -->
+                        <div class="p-10 lg:w-1/2 flex flex-col justify-center">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-8">Información y Contacto</h2>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gil-green flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-location-dot text-xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h4 class="text-lg font-bold text-gray-900">Dirección</h4>
+                                        <p class="text-gray-600 mt-1">C. del Embarcadero, 30<br>Casablanca, 50009 Zaragoza</p>
+                                        <p class="text-sm text-gray-500 mt-1">Código Plus: J3JR+3G Zaragoza</p>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gil-green flex-shrink-0 mt-1">
+                                        <i class="fa-regular fa-clock text-xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h4 class="text-lg font-bold text-gray-900">Horario</h4>
+                                        <div class="mt-2 text-gray-600">
+                                            <p class="flex justify-between border-b pb-1"><span>Lunes a Viernes:</span> <span>09:00 - 14:00<br>16:30 - 20:00</span></p>
+                                            <p class="flex justify-between mt-1"><span>Sábados:</span> <span>09:00 - 14:00</span></p>
+                                            <p class="flex justify-between mt-1 text-red-500"><span>Domingos:</span> <span>Cerrado</span></p>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gil-green flex-shrink-0 mt-1">
+                                        <i class="fa-solid fa-phone text-xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h4 class="text-lg font-bold text-gray-900">Teléfono</h4>
+                                        <p class="text-gray-600 mt-1 text-xl font-medium">976 56 77 87</p>
+                                        <a href="tel:976567787" class="inline-block mt-2 text-gil-green font-medium hover:underline">Llamar ahora <i class="fa-solid fa-arrow-right text-sm"></i></a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Mapa -->
+                        <div class="lg:w-1/2 min-h-[400px] bg-gray-200">
+                            <iframe 
+                                src="https://maps.google.com/maps?q=C.%20del%20Embarcadero,%2030,%20Casablanca,%2050009%20Zaragoza&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0; min-height: 400px;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ================= FIN VISTA PRINCIPAL ================= -->
+
+
+        <!-- ================= VISTA AVISO LEGAL ================= -->
+        <div id="view-aviso-legal" class="view-section bg-white py-16 px-4">
+            <div class="max-w-4xl mx-auto prose prose-green text-gray-700">
+                <h1 class="text-3xl font-bold text-gray-900 mb-8 border-b pb-4">Aviso Legal</h1>
+                
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">1. DATOS IDENTIFICATIVOS</h2>
+                <p class="mb-4">En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1">
+                    <li><strong>Titular de la web:</strong> Frutería Gil (en adelante, la Empresa).</li>
+                    <li><strong>Domicilio a estos efectos:</strong> C. del Embarcadero, 30, Casablanca, 50009 Zaragoza.</li>
+                    <li><strong>Teléfono de contacto:</strong> 976 56 77 87</li>
+                    <li><strong>Correo electrónico de contacto:</strong> info@fruteriagil.es (simulado).</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">2. USUARIOS</h2>
+                <p class="mb-4">El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">3. USO DEL PORTAL</h2>
+                <p class="mb-4">El sitio web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a la Empresa o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">4. PROPIEDAD INTELECTUAL E INDUSTRIAL</h2>
+                <p class="mb-4">La Empresa por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.), titularidad de la Empresa o bien de sus licenciantes. Todos los derechos reservados.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">5. EXCLUSIÓN DE GARANTÍAS Y RESPONSABILIDAD</h2>
+                <p class="mb-4">La Empresa no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+                
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">6. LEGISLACIÓN APLICABLE Y JURISDICCIÓN</h2>
+                <p class="mb-4">La relación entre la Empresa y el USUARIO se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y tribunales de la ciudad de Zaragoza.</p>
+            </div>
+        </div>
+        <!-- ================= FIN VISTA AVISO LEGAL ================= -->
+
+
+        <!-- ================= VISTA PRIVACIDAD ================= -->
+        <div id="view-privacidad" class="view-section bg-white py-16 px-4">
+            <div class="max-w-4xl mx-auto prose prose-green text-gray-700">
+                <h1 class="text-3xl font-bold text-gray-900 mb-8 border-b pb-4">Política de Privacidad</h1>
+                
+                <p class="mb-4">En Frutería Gil, nos tomamos muy en serio la privacidad y la protección de sus datos personales. De acuerdo con el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas (RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre (LOPDGDD), le informamos sobre cómo tratamos sus datos.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">1. Responsable del Tratamiento</h2>
+                <ul class="list-disc pl-6 mb-4 space-y-1">
+                    <li><strong>Identidad:</strong> Frutería Gil</li>
+                    <li><strong>Dirección:</strong> C. del Embarcadero, 30, Casablanca, 50009 Zaragoza</li>
+                    <li><strong>Teléfono:</strong> 976 56 77 87</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">2. Finalidad de los datos recogidos y consentimiento al tratamiento</h2>
+                <p class="mb-4">Tal y como recoge la normativa, se informa al USUARIO de que, a través de los formularios de contacto, u otros canales de recolección de datos (como la realización de un pedido por vía telefónica o correo electrónico), se recaban datos que se almacenan en un fichero con la exclusiva finalidad de:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1">
+                    <li>Gestionar la solicitud, pedido o consulta realizada por el usuario.</li>
+                    <li>Gestionar la entrega a domicilio si el cliente así lo requiere.</li>
+                    <li>Mantener la relación comercial y envío de comunicaciones relacionadas exclusivamente con su pedido.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">3. Conservación de los datos</h2>
+                <p class="mb-4">Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial, no se solicite su supresión por el interesado, o durante los años necesarios para cumplir con las obligaciones legales (por ejemplo, datos de facturación).</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">4. Legitimación</h2>
+                <p class="mb-4">La base legal para el tratamiento de sus datos es el consentimiento expreso, la ejecución de un contrato (en caso de compra/pedido) y el cumplimiento de obligaciones legales de la empresa.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">5. Destinatarios de los datos</h2>
+                <p class="mb-4">Sus datos no serán cedidos a terceros, salvo obligación legal o cuando sea estrictamente necesario para la prestación del servicio (por ejemplo, empresas de transporte/mensajería para el envío a domicilio, gestorías para facturación).</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">6. Ejercicio de Derechos (ARCO/POL)</h2>
+                <p class="mb-4">Como interesado, usted tiene derecho a:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1">
+                    <li>Acceder a sus datos personales.</li>
+                    <li>Solicitar la rectificación de los datos inexactos.</li>
+                    <li>Solicitar su supresión cuando ya no sean necesarios.</li>
+                    <li>Solicitar la limitación de su tratamiento.</li>
+                    <li>Oponerse al tratamiento.</li>
+                    <li>Solicitar la portabilidad de sus datos.</li>
+                </ul>
+                <p>Podrá ejercitar estos derechos dirigiéndose por escrito a la dirección física indicada en el punto 1 o personándose en nuestra tienda en Zaragoza.</p>
+            </div>
+        </div>
+        <!-- ================= FIN VISTA PRIVACIDAD ================= -->
+
+
+        <!-- ================= VISTA COOKIES ================= -->
+        <div id="view-cookies" class="view-section bg-white py-16 px-4">
+            <div class="max-w-4xl mx-auto prose prose-green text-gray-700">
+                <h1 class="text-3xl font-bold text-gray-900 mb-8 border-b pb-4">Política de Cookies</h1>
+                
+                <p class="mb-4">En esta web recopilamos y utilizamos la información según indicamos en nuestra política de privacidad. Una de las formas en las que recopilamos información es a través del uso de la tecnología llamada "cookies". En Frutería Gil, utilizamos cookies para varias cosas.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">1. ¿Qué es una cookie?</h2>
+                <p class="mb-4">Una "cookie" es una pequeña cantidad de texto que se almacena en su navegador (como Chrome de Google o Safari de Apple) cuando navega por la mayoría de los sitios web. Las cookies no almacenan información sensible sobre usted, como tarjetas de crédito o datos bancarios, fotografías, su DNI o información personal, etc. Los datos que guardan son de carácter técnico, preferencias personales, personalización de contenidos, etc.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">2. ¿Qué tipos de cookies existen?</h2>
+                <ul class="list-disc pl-6 mb-4 space-y-2">
+                    <li><strong>Cookies técnicas:</strong> Son las más elementales y permiten, entre otras cosas, saber cuándo está navegando un humano o una aplicación automatizada, cuándo navega un usuario anónimo y uno registrado, tareas básicas para el funcionamiento de cualquier web dinámica.</li>
+                    <li><strong>Cookies de análisis:</strong> Recogen información sobre el tipo de navegación que está realizando, las secciones que más utiliza, productos consultados, franja horaria de uso, idioma, etc.</li>
+                    <li><strong>Cookies publicitarias:</strong> Muestran publicidad en función de su navegación, su país de procedencia, idioma, etc.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">3. ¿Qué cookies utiliza esta web?</h2>
+                <p class="mb-4">Esta web utiliza cookies propias (técnicas) imprescindibles para el funcionamiento básico del sitio, y cookies de terceros (Google Analytics, Google Maps) para proporcionar mapas interactivos y realizar estadísticas de uso de forma anónima.</p>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">4. ¿Se pueden eliminar las cookies?</h2>
+                <p class="mb-4">Sí. No sólo eliminar, también bloquear, de forma general o particular para un dominio específico. Para eliminar las cookies de un sitio web debe ir a la configuración de su navegador y allí podrá buscar las asociadas al dominio en cuestión y proceder a su eliminación.</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1">
+                    <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" class="text-gil-green hover:underline">Configuración de cookies en Google Chrome</a></li>
+                    <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" class="text-gil-green hover:underline">Configuración de cookies en Apple Safari</a></li>
+                    <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" class="text-gil-green hover:underline">Configuración de cookies en Mozilla Firefox</a></li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-gray-900 mt-6 mb-3">5. Consentimiento</h2>
+                <p>Al navegar y continuar en nuestra página web, estará consintiendo el uso de las cookies antes enunciadas y en las condiciones contenidas en la presente Política de Cookies.</p>
+            </div>
+        </div>
+        <!-- ================= FIN VISTA COOKIES ================= -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t-4 border-gil-green">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Columna 1: Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-apple-whole text-gil-green text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-white">Frutería Gil</span>
+                    </div>
+                    <p class="text-sm mb-4 leading-relaxed">Tu frutería de barrio en Casablanca (Zaragoza). Productos frescos de la mejor calidad directa a tu mesa con opción de recogida en tienda o envío a domicilio.</p>
+                    <div class="flex space-x-4">
+                        <span class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white"><i class="fa-solid fa-star text-yellow-400 text-xs"></i><span class="ml-1 text-xs font-bold">4.7</span></span>
+                        <span class="text-sm mt-1">60 Reseñas</span>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Contacto Rápido -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex"><i class="fa-solid fa-location-dot mt-1 mr-3 text-gil-green w-4"></i> C. del Embarcadero, 30<br>50009 Zaragoza</li>
+                        <li class="flex items-center"><i class="fa-solid fa-phone mr-3 text-gil-green w-4"></i> <a href="tel:976567787" class="hover:text-white transition">976 56 77 87</a></li>
+                        <li class="flex"><i class="fa-regular fa-clock mt-1 mr-3 text-gil-green w-4"></i> L-V: 09:00 - 14:00 y 16:30 - 20:00<br>Sáb: 09:00 - 14:00</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Legal -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Información Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('aviso-legal')" class="hover:text-gil-green transition flex items-center"><i class="fa-solid fa-angle-right mr-2 text-xs"></i> Aviso Legal</a></li>
+                        <li><a href="#" onclick="navigateTo('privacidad')" class="hover:text-gil-green transition flex items-center"><i class="fa-solid fa-angle-right mr-2 text-xs"></i> Política de Privacidad</a></li>
+                        <li><a href="#" onclick="navigateTo('cookies')" class="hover:text-gil-green transition flex items-center"><i class="fa-solid fa-angle-right mr-2 text-xs"></i> Política de Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+                <p>&copy; <span id="year"></span> Frutería Gil. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner de Cookies -->
+    <div id="cookie-banner" class="shadow-2xl border-t border-gray-700">
+        <div class="text-sm">
+            <p>Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias mediante el análisis de sus hábitos de navegación. Puede obtener más información en nuestra <a href="#" onclick="navigateTo('cookies')" class="text-gil-green underline hover:text-gil-green-dark">Política de Cookies</a>.</p>
+        </div>
+        <div class="flex gap-3 shrink-0">
+            <button onclick="acceptCookies()" class="bg-gil-green hover:bg-gil-green-dark text-white px-5 py-2 rounded font-medium text-sm transition">Aceptar todas</button>
+            <button onclick="acceptCookies()" class="bg-gray-700 hover:bg-gray-600 text-white px-5 py-2 rounded font-medium text-sm transition border border-gray-500">Rechazar</button>
+        </div>
+    </div>
+
+    <!-- Script de Navegación SPA y Utilidades -->
+    <script>
+        // Actualizar año del footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Lógica de Navegación tipo Single Page Application (SPA)
+        function navigateTo(viewId, scrollToSection = null) {
+            // Ocultar todas las vistas
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Mostrar la vista seleccionada
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+
+            // Scroll management
+            if (scrollToSection && viewId === 'home') {
+                // Si vamos a una sección específica del home
+                setTimeout(() => {
+                    const section = document.getElementById(scrollToSection);
+                    if (section) {
+                        const yOffset = -80; // Compensar por el header fijo
+                        const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                        window.scrollTo({top: y, behavior: 'smooth'});
+                    }
+                }, 100);
+            } else {
+                // Si vamos a una página legal o al inicio del home, scroll arriba
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Lógica del Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Lógica del Banner de Cookies
+        document.addEventListener("DOMContentLoaded", () => {
+            // Mostrar el banner después de 1 segundo de carga si no hay cookie guardada
+            setTimeout(() => {
+                if (!localStorage.getItem('cookiesAceptadas')) {
+                    document.getElementById('cookie-banner').classList.add('show');
+                }
+            }, 1000);
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAceptadas', 'true');
+            document.getElementById('cookie-banner').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
